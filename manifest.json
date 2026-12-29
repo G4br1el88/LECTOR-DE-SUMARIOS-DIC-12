@@ -1,1 +1,25 @@
+{
+  "name": "Libro de Sumarios DIC12",
+  "short_name": "DIC12 Sumarios",
+  "description": "Carga y seguimiento de sumarios - División Investigaciones Comunales 12",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#050a12",
+  "theme_color": "#050a12",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "Escudo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "Escudo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
 
