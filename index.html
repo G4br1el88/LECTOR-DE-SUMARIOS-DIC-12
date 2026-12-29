@@ -1,12 +1,3 @@
-Acá tenés el **`index.html` completo**, revisado de punta a punta y listo para pisar el de GitHub Pages.
-
-**Lo que verifiqué al 100% antes de pasártelo:**
-* **Sin API Key en el cliente:** Eliminé el bloque visual de Ajustes (`geminiApiKeyInput`), la clave `GEMINI_KEY` de `STORAGE_KEYS`, la función `saveGeminiApiKey()` y la lectura en `DOMContentLoaded`.
-* **Proxy seguro a Apps Script:** `processSumario()` está bien indentada (sin comentarios `//` que puedan cortar la línea) y manda `{ accion: 'analizar_pdf', payload }` usando `text/plain;charset=utf-8` para evitar bloqueos de CORS, usando `DEFAULT_WEBHOOK_URL` si no hay otra guardada.
-* **Compatibilidad total:** Los 17 campos, el drag-and-drop de PDF, el escudo oficial (`Escudo.png` / base64), el historial local, el resumen de WhatsApp y el envío a Google Sheets quedaron intactos.
-* **Un solo código para todo:** Al subirlo a GitHub Pages, se actualiza automáticamente tanto en el `.exe` de Windows como en la PWA/APK de Android.
-
-```html
 <!DOCTYPE html>
 <html lang="es-AR" class="dark">
 <head>
