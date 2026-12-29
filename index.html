@@ -1101,7 +1101,7 @@ REGLAS ESTRICTAS:
     }
 
     function testWebhookConnection() {
-      const url = (localStorage.getItem(STORAGE_KEYS.WEBHOOK) || document.getElementById('webhookUrlInput').value || DEFAULT_WEBHOOK_URL).trim();
+      const DEFAULT_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwr5nKrLnJe4LmxaiLLdfyxaHl1puE2AEl8-pYdBQiKd4lkQkiFfSco2PrRKZdCJY_i/exec';
       if (!url) {
         showToast('No hay ninguna URL cargada todavía.', 'warning');
         return;
