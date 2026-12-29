@@ -230,11 +230,11 @@
           Subí el PDF escaneado recibido por correo o pegá el texto OCR. La IA desmenuza la declaración y <span class="text-police-cyan font-semibold">elimina automáticamente el número interno entre paréntesis</span> del sumario de comisaría.
         </p>
 
-        <label for="pdfInput" class="flex flex-col items-center justify-center w-full border border-dashed border-police-cyan/50 hover:border-police-cyan bg-[#050c18]/80 rounded-xl p-4 cursor-pointer transition">
+        <label id="pdfDropZone" for="pdfInput" class="flex flex-col items-center justify-center w-full border border-dashed border-police-cyan/50 hover:border-police-cyan bg-[#050c18]/80 rounded-xl p-4 cursor-pointer transition">
           <div class="w-11 h-11 rounded-xl bg-police-cyan/10 border border-police-cyan/40 flex items-center justify-center mb-2">
             <i class="fa-solid fa-file-pdf text-xl text-police-cyan"></i>
           </div>
-          <span id="pdfFileName" class="text-xs font-semibold text-white text-center">Seleccionar archivo PDF del sumario</span>
+          <span id="pdfFileName" class="text-xs font-semibold text-white text-center">Arrastrá el PDF acá o hacé clic para seleccionarlo</span>
           <span class="text-[11px] text-slate-400 mt-0.5">Compatible con escaneos y PDFs digitales</span>
           <input id="pdfInput" type="file" accept="application/pdf,.pdf" class="hidden" />
         </label>
@@ -246,14 +246,10 @@
           <textarea id="rawTextInput" rows="3" class="input-field text-xs" placeholder="Pegá acá el texto extraído del sumario si no tenés el archivo PDF..."></textarea>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+        <div class="pt-1">
           <button id="btnProcess" onclick="processSumario()" class="w-full flex items-center justify-center gap-2 bg-police-cyan hover:bg-sky-400 active:scale-[0.99] text-[#050a12] font-bold text-sm py-3 px-4 rounded-xl shadow-lg shadow-sky-500/25 transition uppercase font-condensed tracking-wider">
             <i class="fa-solid fa-wand-magic-sparkles"></i>
             <span>Extraer datos con IA</span>
-          </button>
-          <button type="button" onclick="loadPilotExample()" class="w-full flex items-center justify-center gap-2 bg-[#0a1c33] hover:bg-[#10294a] active:scale-[0.99] text-white border border-police-cyan/45 font-semibold text-sm py-3 px-4 rounded-xl transition font-condensed tracking-wider uppercase">
-            <i class="fa-solid fa-flask text-police-cyan"></i>
-            <span>Cargar Ejemplo Piloto (846050/2026)</span>
           </button>
         </div>
 
@@ -659,6 +655,34 @@
       applySavedShield();
       renderHistory();
       document.getElementById('pdfInput').addEventListener('change', handlePdfSelection);
+
+      const dropZone = document.getElementById('pdfDropZone');
+      if (dropZone) {
+        ['dragenter', 'dragover'].forEach(evtName => {
+          dropZone.addEventListener(evtName, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            dropZone.classList.add('border-police-cyan', 'bg-police-cyan/10');
+          });
+        });
+
+        ['dragleave', 'drop'].forEach(evtName => {
+          dropZone.addEventListener(evtName, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            dropZone.classList.remove('border-police-cyan', 'bg-police-cyan/10');
+          });
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+          const files = e.dataTransfer.files;
+          if (files && files.length > 0) {
+            const pdfInput = document.getElementById('pdfInput');
+            pdfInput.files = files;
+            handlePdfSelection({ target: { files } });
+          }
+        });
+      }
     });
 
     function saveGeminiApiKey() {
@@ -744,7 +768,7 @@
       const file = e.target.files[0];
       if (!file) {
         selectedPdfBase64 = null;
-        document.getElementById('pdfFileName').textContent = 'Seleccionar archivo PDF del sumario';
+        document.getElementById('pdfFileName').textContent = 'Arrastrá el PDF acá o hacé clic para seleccionarlo';
         return;
       }
       if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
@@ -766,30 +790,6 @@
       return String(val).replace(/\s*\([^)]*\)\s*/g, '').replace(/\.-$/, '').trim();
     }
 
-    function loadPilotExample() {
-      populateForm({
-        nro_sumario_comisaria: '846050/2026',
-        nro_sumario_dic12: '',
-        designacion_brigada: '',
-        jurisdiccion: 'Comisaría Vecinal 12-A (Saavedra / Barrio Mitre)',
-        magistrado_fiscalia: 'Fiscalía de Instrucción de Saavedra y Núñez (Dr. Campagnoli) / Sec. Única (Dr. Bagnardi)',
-        damnificado: 'Rodrigo David Tomas (DNI 38.142.276)',
-        direccion_damnificado: 'Griveo N° 3068 esq. Agustín Álvarez (CABA)',
-        telefono_damnificado: 'No informado',
-        hecho_modalidad: 'Art. 89 Lesiones leves / Lesiones por disparo de arma de fuego desde vehículo en movimiento',
-        lugar_hecho: 'Barrio Mitre – Casa N° 280 / Correa 3779 (CABA)',
-        fecha_horario: '27/12/2026 – 21:30 hs',
-        autores_caracteristicas: 'A determinar',
-        medio_armas: 'Arma de fuego',
-        rodados: 'Auto particular',
-        elementos_sustraidos: 'Ninguno',
-        camaras: 'No en relevamiento inicial (DOMO Saavedra 52 CAM 03 sin interés). Sí posible interés según DAI (SAE 49858214 en Correa 3780; línea de tiempo de 60 días corridos en Guzmán 396).',
-        breve_resena: 'El 27/12/2026 a las 21:30 hs, personal de DUTP 4 Barrio Mitre fue desplazado a Correa 3779 por un masculino herido de arma de fuego. En el lugar hallaron a Rodrigo David Tomas (DNI 38.142.276) sentado en la vereda con heridas en miembros inferiores, quien manifestó espontáneamente que un auto particular pasó y sus ocupantes le efectuaron disparos. Fue asistido y trasladado por SAME (int. 371) al Hospital Pirovano, implantándose consigna policial.'
-      });
-      showToast('Ejemplo piloto 846050/2026 cargado. Ingresá el Nro. DIC12.', 'success');
-      document.getElementById('nro_sumario_dic12').focus();
-    }
-
     function populateForm(data) {
       FIELD_IDS.forEach(id => {
         const el = document.getElementById(id);
@@ -807,7 +807,7 @@
       });
       document.getElementById('rawTextInput').value = '';
       document.getElementById('pdfInput').value = '';
-      document.getElementById('pdfFileName').textContent = 'Seleccionar archivo PDF del sumario';
+      document.getElementById('pdfFileName').textContent = 'Arrastrá el PDF acá o hacé clic para seleccionarlo';
       selectedPdfBase64 = null;
       showToast('Formulario limpio.', 'info');
     }
@@ -896,7 +896,7 @@ REGLAS ESTRICTAS:
         populateForm(JSON.parse(text));
         showToast('Datos extraídos con éxito. Revisá y cargá el Nro. DIC12.', 'success');
       } catch (err) {
-        showToast('No se pudo procesar automáticamente. Usá el ejemplo piloto o completá manual.', 'error');
+        showToast('No se pudo procesar automáticamente. Completá los campos de forma manual.', 'error');
       } finally {
         btn.disabled = false;
         btn.classList.remove('opacity-60');
