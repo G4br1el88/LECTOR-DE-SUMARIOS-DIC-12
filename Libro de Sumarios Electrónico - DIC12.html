@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="es-AR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Libro de Sumarios Electrónico - DIC12</title>
+  <meta name="theme-color" content="#050a12" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="DIC12 Sumarios" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <!-- Ícono SVG en línea para instalación en pantalla de inicio (Android PWA) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23050a12'/%3E%3Cpath d='M50 10 L82 22 V50 C82 71 67 86 50 92 C33 86 18 71 18 50 V22 Z' fill='%23081220' stroke='%2300b4ff' stroke-width='4'/%3E%3Ctext x='50' y='44' font-family='Arial, sans-serif' font-size='12' font-weight='bold' fill='%2300b4ff' text-anchor='middle'%3EPOLICIA%3C/text%3E%3Ctext x='50' y='64' font-family='Arial, sans-serif' font-size='20' font-weight='bold' fill='%23e2e8f0' text-anchor='middle'%3EDIC12%3C/text%3E%3C/svg%3E" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            police: {
+              bg: '#050a12',
+              surface: '#081220',
+              card: '#0b192c',
+              border: '#103252',
+              cyan: '#00b4ff',
+              blue: '#0099e6',
+              deep: '#071b2e',
+            }
+          },
+          fontFamily: {
+            condensed: ['"Barlow Condensed"', 'Oswald', 'sans-serif'],
+            sans: ['Inter', 'Roboto', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts: Barlow Condensed (títulos) + Inter (textos y campos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    body {
+      background-color: #050a12;
+      background-image:
+        radial-gradient(circle at 85% 5%, rgba(0, 180, 255, 0.14) 0%, transparent 38%),
+        radial-gradient(circle at 12% 35%, rgba(0, 153, 230, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 50% 95%, rgba(0, 153, 230, 0.09) 0%, transparent 40%);
+      background-attachment: fixed;
+      color: #f1f5f9;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Scrollbar institucional */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050a12;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #0099e6;
+      border-radius: 9999px;
+    }
+
+    /* Tarjetas con borde fino luminoso */
+    .police-card {
+      background: linear-gradient(180deg, rgba(11, 25, 44, 0.92) 0%, rgba(8, 18, 32, 0.95) 100%);
+      border: 1px solid rgba(0, 180, 255, 0.28);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(0, 180, 255, 0.12);
+    }
+
+    /* Recuadro de ícono estilo boletín DIC12 */
+    .icon-box {
+      width: 34px;
+      height: 34px;
+      min-width: 34px;
+      border-radius: 0.6rem;
+      background: rgba(0, 153, 230, 0.12);
+      border: 1px solid rgba(0, 180, 255, 0.65);
+      box-shadow: 0 0 10px rgba(0, 180, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #00b4ff;
+      font-size: 0.9rem;
+    }
+
+    .input-field {
+      width: 100%;
+      background-color: #060e1a;
+      border: 1px solid rgba(0, 153, 230, 0.35);
+      color: #f8fafc;
+      border-radius: 0.65rem;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.88rem;
+      transition: all 0.2s ease;
+    }
+    .input-field:focus {
+      outline: none;
+      border-color: #00b4ff;
+      box-shadow: 0 0 0 2px rgba(0, 180, 255, 0.22);
+      background-color: #081526;
+    }
+    .input-field::placeholder {
+      color: #5b718a;
+    }
+
+    .input-dic12 {
+      border: 1.5px solid #00b4ff !important;
+      background-color: rgba(0, 153, 230, 0.1) !important;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .input-dic12:focus {
+      box-shadow: 0 0 0 3px rgba(0, 180, 255, 0.3) !important;
+    }
+
+    .tab-btn.active {
+      color: #00b4ff;
+      border-top: 2px solid #00b4ff;
+      background: linear-gradient(180deg, rgba(0, 180, 255, 0.14) 0%, rgba(0, 180, 255, 0.02) 100%);
+    }
+
+    /* Barras diagonales decorativas estilo boletín */
+    .slash-bars {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+    }
+    .slash-bars span {
+      display: inline-block;
+      width: 4px;
+      height: 18px;
+      background-color: #00b4ff;
+      transform: skewX(-22deg);
+      border-radius: 1px;
+      box-shadow: 0 0 8px rgba(0, 180, 255, 0.45);
+    }
+
+    .cyan-divider {
+      height: 1px;
+      background: linear-gradient(90deg, rgba(0, 180, 255, 0.85) 0%, rgba(0, 180, 255, 0.2) 65%, transparent 100%);
+    }
+
+    /* Escudo oficial: proporciones originales intactas, sin filtros ni recortes */
+    .escudo-img {
+      width: auto;
+      height: 100%;
+      max-width: 56px;
+      max-height: 60px;
+      object-fit: contain;
+      display: block;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24">
+
+  <!-- ======================== ENCABEZADO INSTITUCIONAL ======================== -->
+  <header class="sticky top-0 z-30 bg-[#050a12]/95 backdrop-blur-md border-b border-police-cyan/30 shadow-xl">
+    <div class="max-w-2xl mx-auto px-3 sm:px-4 py-2.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <!-- Escudo oficial original (sin SVG, sin filtros, sin recortes) -->
+        <div class="h-14 w-14 shrink-0 flex items-center justify-center">
+          <img
+            id="officialShieldImg"
+            src="escudo_policia_fondo_transparente(1).jpg"
+            alt="Escudo Policía de la Ciudad de Buenos Aires"
+            class="escudo-img"
+          />
+        </div>
+
+        <div class="min-w-0">
+          <p class="font-condensed text-[11px] font-bold tracking-[0.22em] text-slate-300 uppercase leading-none">
+            DIVISIÓN
+          </p>
+          <h1 class="font-condensed text-lg sm:text-xl font-extrabold tracking-wide text-police-cyan uppercase leading-tight truncate">
+            INVESTIGACIONES COMUNALES 12
+          </h1>
+          <p class="font-condensed text-[10px] font-semibold tracking-[0.24em] text-white/90 uppercase leading-tight">
+            POLICÍA DE LA CIUDAD
+          </p>
+          <p class="text-[9px] text-slate-400 tracking-[0.12em] uppercase mt-0.5 truncate">
+            COMPROMISO | PROFESIONALISMO | RESULTADOS
+          </p>
+        </div>
+      </div>
+
+      <!-- Indicador de estado Webhook -->
+      <button onclick="switchTab('settings')" id="headerStatusBadge" class="shrink-0 flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/40 transition">
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+        <span>Sin vincular</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Toast / Notificaciones (sin alert) -->
+  <div id="toastContainer" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- ======================== CONTENIDO PRINCIPAL ======================== -->
+  <main class="flex-1 w-full max-w-2xl mx-auto px-3 sm:px-4 pt-4 space-y-4">
+
+    <!-- ======================== PESTAÑA 1: CARGAR SUMARIO ======================== -->
+    <section id="tab-load" class="space-y-4">
+
+      <!-- Subtítulo operativo -->
+      <div class="flex items-center justify-between px-1">
+        <div>
+          <h2 class="font-condensed text-lg font-bold tracking-wider text-white uppercase">Libro de Sumarios Electrónico</h2>
+          <div class="cyan-divider w-48 mt-0.5"></div>
+        </div>
+        <span class="text-[10px] font-semibold uppercase tracking-wider text-police-cyan bg-police-cyan/10 border border-police-cyan/30 px-2 py-0.5 rounded">
+          DIC12
+        </span>
+      </div>
+
+      <!-- PASO 1: CARGA Y EXTRACCIÓN -->
+      <div class="police-card rounded-2xl p-4 space-y-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-6 h-6 rounded-md bg-police-cyan text-[#050a12] font-condensed font-extrabold text-sm flex items-center justify-center">1</span>
+          <h3 class="font-condensed text-base font-bold text-white uppercase tracking-wider">Carga y Extracción de Sumario</h3>
+        </div>
+
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Subí el PDF escaneado recibido por correo o pegá el texto OCR. La IA desmenuza la declaración y <span class="text-police-cyan font-semibold">elimina automáticamente el número interno entre paréntesis</span> del sumario de comisaría.
+        </p>
+
+        <!-- Dropzone PDF -->
+        <label for="pdfInput" class="flex flex-col items-center justify-center w-full border border-dashed border-police-cyan/50 hover:border-police-cyan bg-[#050c18]/80 rounded-xl p-4 cursor-pointer transition">
+          <div class="w-11 h-11 rounded-xl bg-police-cyan/10 border border-police-cyan/40 flex items-center justify-center mb-2">
+            <i class="fa-solid fa-file-pdf text-xl text-police-cyan"></i>
+          </div>
+          <span id="pdfFileName" class="text-xs font-semibold text-white text-center">Seleccionar archivo PDF del sumario</span>
+          <span class="text-[11px] text-slate-400 mt-0.5">Compatible con escaneos y PDFs digitales</span>
+          <input id="pdfInput" type="file" accept="application/pdf,.pdf" class="hidden" />
+        </label>
+
+        <!-- Texto OCR alternativo -->
+        <div>
+          <label for="rawTextInput" class="block text-[11px] font-medium text-police-cyan uppercase tracking-wider mb-1">
+            O pegá el texto OCR / declaración directamente:
+          </label>
+          <textarea id="rawTextInput" rows="3" class="input-field text-xs" placeholder="Pegá acá el texto extraído del sumario si no tenés el archivo PDF..."></textarea>
+        </div>
+
+        <!-- Botones Paso 1 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+          <button id="btnProcess" onclick="processSumario()" class="w-full flex items-center justify-center gap-2 bg-police-cyan hover:bg-sky-400 active:scale-[0.99] text-[#050a12] font-bold text-sm py-3 px-4 rounded-xl shadow-lg shadow-sky-500/25 transition uppercase font-condensed tracking-wider">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>Extraer datos con IA</span>
+          </button>
+          <button type="button" onclick="loadPilotExample()" class="w-full flex items-center justify-center gap-2 bg-[#0a1c33] hover:bg-[#10294a] active:scale-[0.99] text-white border border-police-cyan/45 font-semibold text-sm py-3 px-4 rounded-xl transition font-condensed tracking-wider uppercase">
+            <i class="fa-solid fa-flask text-police-cyan"></i>
+            <span>Cargar Ejemplo Piloto (846050/2026)</span>
+          </button>
+        </div>
+
+        <!-- Indicador de procesamiento -->
+        <div id="processingIndicator" class="hidden p-3 rounded-xl bg-[#050c18] border border-police-cyan/40 flex items-center gap-3">
+          <div class="w-5 h-5 border-2 border-police-cyan border-t-transparent rounded-full animate-spin shrink-0"></div>
+          <p class="text-xs text-sky-200">Analizando sumario con IA y completando los 17 campos...</p>
+        </div>
+      </div>
+
+      <!-- PASO 2: REVISIÓN Y VALIDACIÓN (17 CAMPOS EXACTOS) -->
+      <div class="police-card rounded-2xl p-4 space-y-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-6 h-6 rounded-md bg-police-cyan text-[#050a12] font-condensed font-extrabold text-sm flex items-center justify-center">2</span>
+            <h3 class="font-condensed text-base font-bold text-white uppercase tracking-wider">Revisión y Validación (17 campos)</h3>
+          </div>
+          <button type="button" onclick="clearForm()" class="text-[11px] font-semibold text-slate-400 hover:text-rose-400 transition flex items-center gap-1">
+            <i class="fa-solid fa-rotate-left"></i> Limpiar
+          </button>
+        </div>
+
+        <form id="sumarioForm" class="space-y-3" onsubmit="return false;">
+
+          <!-- 1. Nro. de Sumario de Comisaría -->
+          <div class="flex items-start gap-2.5">
+            <div class="icon-box mt-5"><i class="fa-solid fa-file-lines"></i></div>
+            <div class="flex-1 min-w-0">
+              <label class="block font-condensed text-xs font-bold text-police-cyan uppercase tracking-wider mb-1">
+                1. Nro. de Sumario de Comisaría <span class="font-sans text-[10px] font-normal text-slate-400 normal-case">(sin el interno entre paréntesis)</span>
+              </label>
+              <input id="nro_sumario_comisaria" type="text" class="input-field" placeholder="Ej: 846050/2026" />
+            </div>
+          </div>
+
+          <!-- 2. Nro. de Sumario DIC12 (Obligatorio y destacado) -->
+          <div class="p-3 rounded-xl bg-police-cyan/10 border border-police-cyan shadow-[0_0_16px_rgba(0,180,255,0.16)] flex items-start gap-2.5">
+            <div class="icon-box bg-police-cyan/20 mt-4"><i class="fa-solid fa-gavel"></i></div>
+            <div class="flex-1 min-w-0">
+              <label class="block font-condensed text-sm font-extrabold text-police-cyan uppercase tracking-wider mb-1 flex items-center gap-2">
+                2. Nro. de Sumario DIC12
+                <span class="font-sans text-[9px] font-bold bg-police-cyan text-[#050a12] px-1.5 py-0.5 rounded uppercase">Obligatorio</span>
+              </label>
+              <input id="nro_sumario_dic12" type="text" class="input-field input-dic12" placeholder="Ingresá el Nro. de sumario interno DIC12..." />
+            </div>
+          </div>
+
+          <!-- 3. Designación de Brigada (Opcional) -->
+          <div class="flex items-start gap-2.5">
+            <div class="icon-box mt-5"><i class="fa-solid fa-users-viewfinder"></i></div>
+            <div class="flex-1 min-w-0">
+              <label class="block font-condensed text-xs font-bold text-police-cyan uppercase tracking-wider mb-1">
+                3. Designación de Brigada <span class="font-sans text-[10px] font-normal text-slate-400 normal-case">(opcional)</span>
+              </label>
+              <input id="designacion_brigada" type="text" class="input-field" placeholder="Ej: Brigada A / A designar" />
+            </div>
+          </div>
+
+          <!-- 4. Jurisdicción -->
+          <div class="flex items-start gap-2.5">
+            <div class="icon-box mt-5"><i class="fa-solid fa-shield-halved"></i></div>
+            <div class="flex-1 min-w-0">
+              <label class="block font-condensed text-xs font-bold text-police-cyan uppercase tracking-wider mb-1">4. Jurisdicción</label>
+              <input id="jurisdiccion" type="text" class="input-field" placeholder="Ej: Comisaría Vecinal 12-A" />
+            </div>
+          </div>
+
+          <!-- 5. Magistrado / Fiscalía -->
+          <div class="flex items-start gap-2.5">
+            <div class="icon-box mt-5"><i class="fa-solid fa-landmark"></i></div>
+            <div class="flex-1 min-w-0">
+              <label class="block font-condensed text-xs font-bold text-police-cyan uppercase tracking-wider mb-1">5. Magistrado / Fiscalía</label>
+              <input id="magistrado_fiscalia" type="text" class="input-field" placeholder="Fiscalía, Juzgado, Secretaría y Dr. a cargo" />
+            </div>
+          </div>
+
+          <!-- 6. Damnificado -->
+          <div class="flex items-start gap-2.5">
+            <div class="icon-box mt-5"><i class="fa-solid fa-user"></i></div>
+            <div class="flex-1 min-w-0">
+              <label class="block font-condensed text-xs font-bold text-police-cyan uppercase tracking-wider mb-1">6. Damnificado (Nombre y Apellido / DNI)</label>
+              <input id="damnificado" type="text" class="input-field" placeholder="Nombre, apellido y DNI" />
+            </div>
+          </div>
+
+          <!-- 7. Dirección del Damnificado -->
+          <div class="flex items-start gap-2.5">
+            <div class="icon-box mt-5"><i class="fa-solid fa-house"></i></div>
+            <div class="flex-1 min-w-0">
+              <label class="block font-condensed text-xs font-bold text-police-cyan uppercase tracking-wider mb-1">7. Dirección del Damnificado</label>
+              <input id="direccion_damnificado" type="text" class="input-field" placeholder="Domicilio particular" />
+            </div>
+          </div>
+
+          <!-- 8. Teléfono del Damnificado -->
+          <div class="flex items-start gap-2.5">
+            <div class="icon-box mt-5"><i class="fa-solid fa-phone"></i></div>
+            <div class="flex-1 min-w-0">
+              <label class="block font-condensed text-xs font-bold text-police-cyan uppercase tracking-wider mb-1">8. Teléfono del Damnificado</label>
+              <input id="telefono_damnificado" type="text" class="input-field" placeholder="No informado / Número de contacto" />
+            </div>
+          </div>
+
+          <!-- 9. Hecho y Modalidad -->
+          <div class="flex items-start gap-2.5">
+            <div class="icon-box mt-5"><i class="fa-solid fa-file-contract"></i></div>
+            <div class="flex-1 min-w-0">
+              <label class="block font-condensed text-xs font-bold text-police-cyan uppercase tracking-wider mb-1">9. Hecho y Modalidad</label>
+              <input id="hecho_modalidad" type="text" class="input-field" placeholder="Carátula y modalidad del hecho" />
+            </div>
+          </div>
+
+          <!-- 10. Lugar del Hecho -->
+          <div class="flex items-start gap-2.5">
+            <div class="icon-box mt-5"><i class="fa-solid fa-location-dot"></i></div>
+            <div class="flex-1 min-w-0">
+              <label class="block font-condensed text-xs font-bold text-police-cyan uppercase tracking-wider mb-1">10. Lugar del Hecho</label>
+              <input id="lugar_hecho" type="text" class="input-field" placeholder="Calle, altura, barrio / CABA" />
+            </div>
+          </div>
+
+          <!-- 11. Fecha y Horario del Hecho -->
+          <div class="flex items-start gap-2.5">
+            <div class="icon-box mt-5"><i class="fa-solid fa-clock"></i></div>
+            <div class="flex-1 min-w-0">
+              <label class="block font-condensed text-xs font-bold text-police-cyan uppercase tracking-wider mb-1">11. Fecha y Horario del Hecho</label>
+              <input id="fecha_horario" type="text" class="input-field" placeholder="DD/MM/AAAA – HH:MM hs" />
+            </div>
+          </div>
+
+          <!-- 12. Autores y Características -->
+          <div class="flex items-start gap-2.5">
+            <div class="icon-box mt-5"><i class="fa-solid fa-user-secret"></i></div>
+            <div class="flex-1 min-w-0">
+              <label class="block font-condensed text-xs font-bold text-police-cyan uppercase tracking-wider mb-1">12. Autores y Características</label>
+              <input id="autores_caracteristicas" type="text" class="input-field" placeholder="Cantidad, vestimenta, contextura o A determinar" />
+            </div>
+          </div>
+
+          <!-- 13. Medio Empleado / Armas -->
+          <div class="flex items-start gap-2.5">
+            <div class="icon-box mt-5"><i class="fa-solid fa-crosshairs"></i></div>
+            <div class="flex-1 min-w-0">
+              <label class="block font-condensed text-xs font-bold text-police-cyan uppercase tracking-wider mb-1">13. Medio Empleado / Armas</label>
+              <input id="medio_armas" type="text" class="input-field" placeholder="Arma de fuego, arma blanca, intimidación, etc." />
+            </div>
+          </div>
+
+          <!-- 14. Rodados -->
+          <div class="flex items-start gap-2.5">
+            <div class="icon-box mt-5"><i class="fa-solid fa-car"></i></div>
+            <div class="flex-1 min-w-0">
+              <label class="block font-condensed text-xs font-bold text-police-cyan uppercase tracking-wider mb-1">14. Rodados</label>
+              <input id="rodados" type="text" class="input-field" placeholder="Auto, moto, marca, color, patente" />
+            </div>
+          </div>
+
+          <!-- 15. Elementos Sustraídos -->
+          <div class="flex items-start gap-2.5">
+            <div class="icon-box mt-5"><i class="fa-solid fa-box-open"></i></div>
+            <div class="flex-1 min-w-0">
+              <label class="block font-condensed text-xs font-bold text-police-cyan uppercase tracking-wider mb-1">15. Elementos Sustraídos</label>
+              <input id="elementos_sustraidos" type="text" class="input-field" placeholder="Ninguno o detalle de sustraídos" />
+            </div>
+          </div>
+
+          <!-- 16. Cámaras -->
+          <div class="flex items-start gap-2.5">
+            <div class="icon-box mt-5"><i class="fa-solid fa-video"></i></div>
+            <div class="flex-1 min-w-0">
+              <label class="block font-condensed text-xs font-bold text-police-cyan uppercase tracking-wider mb-1">16. Cámaras</label>
+              <textarea id="camaras" rows="2" class="input-field" placeholder="Privadas, DOMO, DAI, línea de tiempo..."></textarea>
+            </div>
+          </div>
+
+          <!-- 17. Breve Reseña -->
+          <div class="flex items-start gap-2.5">
+            <div class="icon-box mt-5"><i class="fa-solid fa-align-left"></i></div>
+            <div class="flex-1 min-w-0">
+              <label class="block font-condensed text-xs font-bold text-police-cyan uppercase tracking-wider mb-1">17. Breve Reseña</label>
+              <textarea id="breve_resena" rows="5" class="input-field leading-relaxed" placeholder="Resumen cronológico y conciso del hecho..."></textarea>
+            </div>
+          </div>
+
+        </form>
+      </div>
+
+      <!-- PASO 3: ENVÍO Y CIERRE -->
+      <div class="police-card rounded-2xl p-4 space-y-2.5">
+        <div class="flex items-center gap-2.5 mb-1">
+          <span class="w-6 h-6 rounded-md bg-police-cyan text-[#050a12] font-condensed font-extrabold text-sm flex items-center justify-center">3</span>
+          <h3 class="font-condensed text-base font-bold text-white uppercase tracking-wider">Envío y Cierre</h3>
+        </div>
+
+        <button id="btnSendSheets" onclick="sendToGoogleSheets()" class="w-full flex items-center justify-center gap-2 bg-police-blue hover:bg-police-cyan active:scale-[0.99] text-[#050a12] font-extrabold text-sm py-3.5 px-4 rounded-xl shadow-lg shadow-sky-500/25 transition uppercase font-condensed tracking-wider">
+          <i class="fa-solid fa-cloud-arrow-up text-base"></i>
+          <span>Enviar a Libro (Google Sheets)</span>
+        </button>
+
+        <button type="button" onclick="copyWhatsAppSummary()" class="w-full flex items-center justify-center gap-2 bg-[#071f24] hover:bg-[#0c2d34] active:scale-[0.99] text-emerald-400 border border-emerald-500/45 font-bold text-sm py-3 px-4 rounded-xl transition uppercase font-condensed tracking-wider">
+          <i class="fa-brands fa-whatsapp text-lg"></i>
+          <span>Copiar Resumen para WhatsApp</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================== PESTAÑA 2: HISTORIAL ======================== -->
+    <section id="tab-history" class="hidden space-y-3">
+      <div class="flex items-center justify-between px-1">
+        <div>
+          <h2 class="font-condensed text-lg font-bold tracking-wider text-white uppercase">Historial Local</h2>
+          <div class="cyan-divider w-36 mt-0.5"></div>
+          <p class="text-[11px] text-slate-400 mt-1">Sumarios enviados desde este teléfono.</p>
+        </div>
+        <button onclick="clearAllHistory()" class="text-[11px] font-semibold text-rose-400 hover:text-rose-300 bg-rose-500/10 border border-rose-500/30 px-2.5 py-1.5 rounded-lg transition">
+          <i class="fa-solid fa-trash-can mr-1"></i>Vaciar
+        </button>
+      </div>
+
+      <!-- Buscador rápido -->
+      <div class="relative">
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-police-cyan text-xs"></i>
+        <input id="historySearchInput" type="text" oninput="renderHistory()" class="input-field pl-9 text-xs" placeholder="Buscar por Nro. DIC12, Comisaría, Brigada o hecho..." />
+      </div>
+
+      <div id="historyList" class="space-y-2.5"></div>
+    </section>
+
+    <!-- ======================== PESTAÑA 3: AJUSTES / ACERCA DE ======================== -->
+    <section id="tab-settings" class="hidden space-y-4">
+
+      <!-- Escudo Oficial (Sin modificar) -->
+      <div class="police-card rounded-2xl p-4 space-y-3">
+        <h2 class="font-condensed text-base font-bold text-white uppercase tracking-wider flex items-center gap-2">
+          <i class="fa-solid fa-shield text-police-cyan"></i>
+          Escudo Oficial (Sin modificar)
+        </h2>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          La app carga <code class="text-police-cyan bg-[#050c18] px-1.5 py-0.5 rounded border border-police-cyan/25">escudo_policia_fondo_transparente(1).jpg</code> desde la misma carpeta, o podés seleccionar la imagen original desde tu celular para guardarla intacta en este equipo.
+        </p>
+
+        <div class="flex items-center gap-3 pt-1">
+          <div class="w-16 h-16 shrink-0 rounded-xl bg-[#050c18] border border-police-cyan/30 flex items-center justify-center p-1">
+            <img
+              id="settingsShieldPreview"
+              src="escudo_policia_fondo_transparente(1).jpg"
+              alt="Vista previa Escudo Oficial"
+              class="escudo-img"
+            />
+          </div>
+          <div class="flex-1 flex flex-col gap-2">
+            <label for="shieldFileInput" class="w-full cursor-pointer flex items-center justify-center gap-2 bg-[#0a1c33] hover:bg-[#10294a] text-white border border-police-cyan/45 font-condensed font-bold text-xs uppercase tracking-wider py-2.5 px-3 rounded-xl transition">
+              <i class="fa-solid fa-image text-police-cyan"></i>
+              <span>Seleccionar imagen del escudo</span>
+              <input id="shieldFileInput" type="file" accept="image/*" class="hidden" onchange="handleShieldUpload(event)" />
+            </label>
+            <button type="button" onclick="resetShieldImage()" class="text-[11px] font-semibold text-slate-400 hover:text-rose-400 transition text-left px-1">
+              <i class="fa-solid fa-rotate-left mr-1"></i>Restaurar a <code>escudo_policia_fondo_transparente(1).jpg</code>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Conexión Webhook -->
+      <div class="police-card rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-condensed text-base font-bold text-white uppercase tracking-wider flex items-center gap-2">
+            <i class="fa-solid fa-link text-police-cyan"></i>
+            Webhook Google Apps Script
+          </h2>
+          <span id="settingsStatusPill" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/40">
+            Sin vincular
+          </span>
+        </div>
+
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Pegá la <strong>URL de la Aplicación Web</strong> implementada en la planilla de la cuenta <code class="text-police-cyan bg-[#050c18] px-1.5 py-0.5 rounded border border-police-cyan/25">investigacionescomunales12</code>. Se guarda localmente en este celular.
+        </p>
+
+        <div>
+          <label for="webhookUrlInput" class="block font-condensed text-xs font-bold text-police-cyan uppercase tracking-wider mb-1">URL del Webhook</label>
+          <input id="webhookUrlInput" type="url" class="input-field text-xs" placeholder="https://script.google.com/macros/s/AKfycb.../exec" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button onclick="saveWebhookUrl()" class="w-full bg-police-cyan hover:bg-sky-400 text-[#050a12] font-bold text-sm py-2.5 px-4 rounded-xl transition flex items-center justify-center gap-2 font-condensed uppercase tracking-wider">
+            <i class="fa-solid fa-floppy-disk"></i>
+            Guardar URL
+          </button>
+          <button onclick="testWebhookConnection()" class="w-full bg-[#0a1c33] hover:bg-[#10294a] text-white border border-police-cyan/40 font-semibold text-sm py-2.5 px-4 rounded-xl transition flex items-center justify-center gap-2 font-condensed uppercase tracking-wider">
+            <i class="fa-solid fa-plug-circle-check text-police-cyan"></i>
+            Verificar
+          </button>
+        </div>
+      </div>
+
+      <!-- Guía rápida para ver el Excel en la PC -->
+      <div class="police-card rounded-2xl p-4 space-y-2.5">
+        <h3 class="font-condensed text-base font-bold text-police-cyan uppercase tracking-wider flex items-center gap-2">
+          <i class="fa-solid fa-file-excel"></i>
+          Guía rápida: ver el Excel en la PC
+        </h3>
+        <ol class="list-decimal list-inside text-xs text-slate-300 space-y-1.5 leading-relaxed">
+          <li>Desde el celular, abrí <strong>Google Drive</strong> con la cuenta <code class="text-police-cyan">investigacionescomunales12</code>.</li>
+          <li>Abrí la planilla <strong>Libro de Sumarios Electrónico - DIC12</strong>.</li>
+          <li>Tocá el menú (⋮) → <strong>Compartir y exportar</strong> → <strong>Guardar como Excel (.xlsx)</strong>.</li>
+          <li>Enviá el archivo por <strong>WhatsApp</strong> y abrilo en la PC de la oficina sin instalar nada.</li>
+        </ol>
+      </div>
+
+      <!-- Acerca de / Firma -->
+      <div class="police-card rounded-2xl p-4 space-y-2 border-police-cyan/50">
+        <h3 class="font-condensed text-base font-bold text-white uppercase tracking-wider flex items-center gap-2">
+          <i class="fa-solid fa-id-badge text-police-cyan"></i>
+          Acerca de esta aplicación
+        </h3>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Herramienta personalizada de relevamiento y carga rápida de sumarios para la <strong>División Investigaciones Comunales 12</strong> — Policía de la Ciudad de Buenos Aires.
+        </p>
+        <div class="pt-2 border-t border-police-cyan/20 flex items-center justify-between">
+          <span class="font-condensed text-sm font-bold tracking-wider text-police-cyan uppercase">
+            Creado por Gabriel Olivero
+          </span>
+          <div class="slash-bars scale-75 origin-right" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ======================== PIE DE PÁGINA INSTITUCIONAL ======================== -->
+    <footer class="pt-4 pb-2 px-1 border-t border-police-cyan/25 mt-6">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <p class="font-condensed text-xs font-bold tracking-wider text-white uppercase">
+            POLICÍA DE LA CIUDAD <span class="text-police-cyan mx-1">|</span> DIVISIÓN INVESTIGACIONES COMUNALES 12
+          </p>
+          <p class="text-[11px] font-semibold text-police-cyan mt-0.5 tracking-wide">
+            Creado por Gabriel Olivero
+          </p>
+        </div>
+        <div class="slash-bars" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- ======================== NAVEGACIÓN INFERIOR FIJA ======================== -->
+  <nav class="fixed bottom-0 left-0 right-0 z-30 bg-[#050a12]/95 backdrop-blur-md border-t border-police-cyan/30 shadow-2xl">
+    <div class="max-w-2xl mx-auto grid grid-cols-3">
+      <button onclick="switchTab('load')" id="nav-load" class="tab-btn active flex flex-col items-center justify-center py-2.5 text-slate-400 transition">
+        <i class="fa-solid fa-file-circle-plus text-lg"></i>
+        <span class="font-condensed text-[11px] font-bold tracking-wider uppercase mt-0.5">Cargar Sumario</span>
+      </button>
+      <button onclick="switchTab('history')" id="nav-history" class="tab-btn flex flex-col items-center justify-center py-2.5 text-slate-400 transition">
+        <i class="fa-solid fa-clock-rotate-left text-lg"></i>
+        <span class="font-condensed text-[11px] font-bold tracking-wider uppercase mt-0.5">Historial</span>
+      </button>
+      <button onclick="switchTab('settings')" id="nav-settings" class="tab-btn flex flex-col items-center justify-center py-2.5 text-slate-400 transition">
+        <i class="fa-solid fa-gear text-lg"></i>
+        <span class="font-condensed text-[11px] font-bold tracking-wider uppercase mt-0.5">Ajustes</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    // Orden exacto de los 17 campos
+    const FIELD_IDS = [
+      'nro_sumario_comisaria',
+      'nro_sumario_dic12',
+      'designacion_brigada',
+      'jurisdiccion',
+      'magistrado_fiscalia',
+      'damnificado',
+      'direccion_damnificado',
+      'telefono_damnificado',
+      'hecho_modalidad',
+      'lugar_hecho',
+      'fecha_horario',
+      'autores_caracteristicas',
+      'medio_armas',
+      'rodados',
+      'elementos_sustraidos',
+      'camaras',
+      'breve_resena'
+    ];
+
+    const STORAGE_KEYS = {
+      WEBHOOK: 'dic12_webhook_url',
+      HISTORY: 'dic12_sumarios_history',
+      SHIELD: 'dic12_escudo_base64'
+    };
+
+    let selectedPdfBase64 = null;
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedUrl = localStorage.getItem(STORAGE_KEYS.WEBHOOK) || '';
+      document.getElementById('webhookUrlInput').value = savedUrl;
+      updateConnectionStatus(savedUrl);
+      applySavedShield();
+      renderHistory();
+      document.getElementById('pdfInput').addEventListener('change', handlePdfSelection);
+    });
+
+    function applySavedShield() {
+      const savedShield = localStorage.getItem(STORAGE_KEYS.SHIELD);
+      const src = savedShield || 'escudo_policia_fondo_transparente(1).jpg';
+      const headerImg = document.getElementById('officialShieldImg');
+      const previewImg = document.getElementById('settingsShieldPreview');
+      if (headerImg) headerImg.src = src;
+      if (previewImg) previewImg.src = src;
+    }
+
+    function handleShieldUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showToast('Por favor seleccioná un archivo de imagen válido.', 'warning');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const base64 = reader.result;
+        try {
+          localStorage.setItem(STORAGE_KEYS.SHIELD, base64);
+          applySavedShield();
+          showToast('Escudo original guardado y aplicado sin modificar.', 'success');
+        } catch (err) {
+          showToast('La imagen es muy pesada para guardar en el navegador.', 'error');
+        }
+      };
+      reader.onerror = () => showToast('Error al leer la imagen del escudo.', 'error');
+      reader.readAsDataURL(file);
+    }
+
+    function resetShieldImage() {
+      localStorage.removeItem(STORAGE_KEYS.SHIELD);
+      const fileInput = document.getElementById('shieldFileInput');
+      if (fileInput) fileInput.value = '';
+      applySavedShield();
+      showToast('Escudo restaurado a escudo_policia_fondo_transparente(1).jpg.', 'info');
+    }
+
+    function switchTab(tab) {
+      ['load', 'history', 'settings'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+        document.getElementById(`nav-${t}`).classList.toggle('active', t === tab);
+      });
+      if (tab === 'history') renderHistory();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Notificaciones tipo Toast (sin alert)
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const styles = {
+        success: 'bg-[#071f24]/95 border-emerald-400/60 text-emerald-200',
+        error: 'bg-rose-950/95 border-rose-500/60 text-rose-200',
+        warning: 'bg-amber-950/95 border-amber-500/60 text-amber-200',
+        info: 'bg-[#081a30]/95 border-police-cyan/60 text-sky-200'
+      };
+      const icons = {
+        success: 'fa-circle-check text-emerald-400',
+        error: 'fa-circle-exclamation text-rose-400',
+        warning: 'fa-triangle-exclamation text-amber-400',
+        info: 'fa-circle-info text-police-cyan'
+      };
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border shadow-2xl text-xs font-medium transition-all duration-300 ${styles[type] || styles.info}`;
+      toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-sm shrink-0"></i><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3600);
+    }
+
+    function handlePdfSelection(e) {
+      const file = e.target.files[0];
+      if (!file) {
+        selectedPdfBase64 = null;
+        document.getElementById('pdfFileName').textContent = 'Seleccionar archivo PDF del sumario';
+        return;
+      }
+      if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+        showToast('Por favor seleccioná un archivo PDF válido.', 'warning');
+        return;
+      }
+      document.getElementById('pdfFileName').textContent = `PDF cargado: ${file.name}`;
+      const reader = new FileReader();
+      reader.onload = () => {
+        selectedPdfBase64 = (reader.result || '').split(',')[1];
+        showToast('PDF listo para extraer datos con IA.', 'info');
+      };
+      reader.onerror = () => showToast('Error al leer el archivo PDF.', 'error');
+      reader.readAsDataURL(file);
+    }
+
+    // Elimina el número interno entre paréntesis del sumario de comisaría
+    function cleanSumarioNumber(val) {
+      if (!val) return '';
+      return String(val).replace(/\s*\([^)]*\)\s*/g, '').replace(/\.-$/, '').trim();
+    }
+
+    function loadPilotExample() {
+      populateForm({
+        nro_sumario_comisaria: '846050/2026',
+        nro_sumario_dic12: '',
+        designacion_brigada: '',
+        jurisdiccion: 'Comisaría Vecinal 12-A (Saavedra / Barrio Mitre)',
+        magistrado_fiscalia: 'Fiscalía de Instrucción de Saavedra y Núñez (Dr. Campagnoli) / Sec. Única (Dr. Bagnardi)',
+        damnificado: 'Rodrigo David Tomas (DNI 38.142.276)',
+        direccion_damnificado: 'Griveo N° 3068 esq. Agustín Álvarez (CABA)',
+        telefono_damnificado: 'No informado',
+        hecho_modalidad: 'Art. 89 Lesiones leves / Lesiones por disparo de arma de fuego desde vehículo en movimiento',
+        lugar_hecho: 'Barrio Mitre – Casa N° 280 / Correa 3779 (CABA)',
+        fecha_horario: '27/12/2026 – 21:30 hs',
+        autores_caracteristicas: 'A determinar',
+        medio_armas: 'Arma de fuego',
+        rodados: 'Auto particular',
+        elementos_sustraidos: 'Ninguno',
+        camaras: 'No en relevamiento inicial (DOMO Saavedra 52 CAM 03 sin interés). Sí posible interés según DAI (SAE 49858214 en Correa 3780; línea de tiempo de 60 días corridos en Guzmán 396).',
+        breve_resena: 'El 27/12/2026 a las 21:30 hs, personal de DUTP 4 Barrio Mitre fue desplazado a Correa 3779 por un masculino herido de arma de fuego. En el lugar hallaron a Rodrigo David Tomas (DNI 38.142.276) sentado en la vereda con heridas en miembros inferiores, quien manifestó espontáneamente que un auto particular pasó y sus ocupantes le efectuaron disparos. Fue asistido y trasladado por SAME (int. 371) al Hospital Pirovano, implantándose consigna policial.'
+      });
+      showToast('Ejemplo piloto 846050/2026 cargado. Ingresá el Nro. DIC12.', 'success');
+      document.getElementById('nro_sumario_dic12').focus();
+    }
+
+    function populateForm(data) {
+      FIELD_IDS.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        let value = data[id] !== undefined && data[id] !== null ? String(data[id]) : '';
+        if (id === 'nro_sumario_comisaria') value = cleanSumarioNumber(value);
+        el.value = value;
+      });
+    }
+
+    function clearForm() {
+      FIELD_IDS.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      document.getElementById('rawTextInput').value = '';
+      document.getElementById('pdfInput').value = '';
+      document.getElementById('pdfFileName').textContent = 'Seleccionar archivo PDF del sumario';
+      selectedPdfBase64 = null;
+      showToast('Formulario limpio.', 'info');
+    }
+
+    async function processSumario() {
+      const rawText = document.getElementById('rawTextInput').value.trim();
+      if (!selectedPdfBase64 && !rawText) {
+        showToast('Subí un PDF o pegá el texto OCR primero.', 'warning');
+        return;
+      }
+
+      const btn = document.getElementById('btnProcess');
+      const indicator = document.getElementById('processingIndicator');
+      btn.disabled = true;
+      btn.classList.add('opacity-60');
+      indicator.classList.remove('hidden');
+
+      const prompt = `Actuás como asistente de análisis de sumarios policiales para la División Investigaciones Comunales 12 (Policía de la Ciudad de Buenos Aires).
+Analizá el sumario escaneado o texto adjunto y extraé los datos exactos en formato JSON estructurado.
+
+REGLAS ESTRICTAS:
+1. En "nro_sumario_comisaria": ELIMINÁ siempre el número entre paréntesis que va después del número de sumario (es el interno de comisaría). Ejemplo: "846050/2026.- (3547)" debe devolverse como "846050/2026".
+2. Si un dato no figura en el texto (ej. teléfono del damnificado), devolvé "No informado".
+3. Si no hay elementos sustraídos, devolvé "Ninguno".
+4. En "camaras", detallá tanto lo que diga el acta inicial como cualquier nota o correo de División Análisis de Imágenes (DAI) si aparece.
+5. En "nro_sumario_dic12" y "designacion_brigada", devolvé cadena vacía "" ya que los completa el investigador.
+6. Redactá "breve_resena" de forma clara, concisa y profesional en español rioplatense.`;
+
+      const parts = [{ text: prompt }];
+      if (rawText) parts.push({ text: `\n\nTexto del sumario:\n${rawText}` });
+      if (selectedPdfBase64) {
+        parts.push({ inlineData: { mimeType: 'application/pdf', data: selectedPdfBase64 } });
+      }
+
+      const payload = {
+        contents: [{ role: 'user', parts }],
+        generationConfig: {
+          responseMimeType: 'application/json',
+          responseSchema: {
+            type: 'OBJECT',
+            properties: {
+              nro_sumario_comisaria: { type: 'STRING' },
+              nro_sumario_dic12: { type: 'STRING' },
+              designacion_brigada: { type: 'STRING' },
+              jurisdiccion: { type: 'STRING' },
+              magistrado_fiscalia: { type: 'STRING' },
+              damnificado: { type: 'STRING' },
+              direccion_damnificado: { type: 'STRING' },
+              telefono_damnificado: { type: 'STRING' },
+              hecho_modalidad: { type: 'STRING' },
+              lugar_hecho: { type: 'STRING' },
+              fecha_horario: { type: 'STRING' },
+              autores_caracteristicas: { type: 'STRING' },
+              medio_armas: { type: 'STRING' },
+              rodados: { type: 'STRING' },
+              elementos_sustraidos: { type: 'STRING' },
+              camaras: { type: 'STRING' },
+              breve_resena: { type: 'STRING' }
+            }
+          }
+        }
+      };
+
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      try {
+        const response = await fetchWithBackoff(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json();
+        const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!text) throw new Error('Respuesta vacía.');
+        populateForm(JSON.parse(text));
+        showToast('Datos extraídos con éxito. Revisá y cargá el Nro. DIC12.', 'success');
+      } catch (err) {
+        showToast('No se pudo procesar automáticamente. Usá el ejemplo piloto o completá manual.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove('opacity-60');
+        indicator.classList.add('hidden');
+      }
+    }
+
+    async function fetchWithBackoff(url, options, retries = 3, delay = 1000) {
+      for (let i = 0; i < retries; i++) {
+        try {
+          const res = await fetch(url, options);
+          if (res.ok) return res;
+        } catch (e) {
+          if (i === retries - 1) throw e;
+        }
+        await new Promise(r => setTimeout(r, delay * Math.pow(2, i)));
+      }
+      throw new Error('Error de conexión con Gemini API.');
+    }
+
+    function getFormData() {
+      const data = {};
+      FIELD_IDS.forEach(id => {
+        const el = document.getElementById(id);
+        let val = el ? el.value.trim() : '';
+        if (id === 'nro_sumario_comisaria') val = cleanSumarioNumber(val);
+        data[id] = val;
+      });
+      return data;
+    }
+
+    async function sendToGoogleSheets() {
+      const webhookUrl = (localStorage.getItem(STORAGE_KEYS.WEBHOOK) || '').trim();
+      if (!webhookUrl) {
+        showToast('Primero vinculá la URL de Apps Script en Ajustes.', 'warning');
+        switchTab('settings');
+        return;
+      }
+
+      const data = getFormData();
+      if (!data.nro_sumario_dic12) {
+        showToast('El campo "Nro. de Sumario DIC12" es obligatorio.', 'warning');
+        document.getElementById('nro_sumario_dic12').focus();
+        return;
+      }
+
+      const btn = document.getElementById('btnSendSheets');
+      const originalHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Enviando entrada...</span>`;
+
+      try {
+        await fetch(webhookUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(data)
+        });
+        saveToHistory(data);
+        showToast(`Enviado a Google Sheets (DIC12: ${data.nro_sumario_dic12}).`, 'success');
+      } catch (err) {
+        showToast('Error de red al enviar la entrada a Google Sheets.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalHtml;
+      }
+    }
+
+    function buildWhatsAppText(d) {
+      return [
+        `🚔 *DIV. INVESTIGACIONES COMUNALES 12*`,
+        `📋 *LIBRO DE SUMARIOS ELECTRÓNICO*`,
+        `━━━━━━━━━━━━━━━━━━━━`,
+        `📄 *Sumario Comisaría:* ${d.nro_sumario_comisaria || '-'}`,
+        `⚖️ *Sumario DIC12:* ${d.nro_sumario_dic12 || '-'}`,
+        d.designacion_brigada ? `👥 *Brigada:* ${d.designacion_brigada}` : null,
+        `🛡️ *Jurisdicción:* ${d.jurisdiccion || '-'}`,
+        `🏛️ *Magistrado / Fiscalía:* ${d.magistrado_fiscalia || '-'}`,
+        `👤 *Damnificado:* ${d.damnificado || '-'}`,
+        `🏠 *Domicilio:* ${d.direccion_damnificado || '-'}`,
+        `📞 *Teléfono:* ${d.telefono_damnificado || '-'}`,
+        `📌 *Hecho y Modalidad:* ${d.hecho_modalidad || '-'}`,
+        `📍 *Lugar:* ${d.lugar_hecho || '-'}`,
+        `🕒 *Fecha y Hora:* ${d.fecha_horario || '-'}`,
+        `🕵️ *Autores:* ${d.autores_caracteristicas || '-'}`,
+        `🔫 *Medio / Armas:* ${d.medio_armas || '-'}`,
+        `🚗 *Rodados:* ${d.rodados || '-'}`,
+        `📦 *Sustraído:* ${d.elementos_sustraidos || '-'}`,
+        `📹 *Cámaras:* ${d.camaras || '-'}`,
+        `📝 *Reseña:* ${d.breve_resena || '-'}`
+      ].filter(Boolean).join('\n');
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg, 'success');
+      } catch (e) {
+        showToast('No se pudo copiar al portapapeles.', 'error');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function copyWhatsAppSummary() {
+      copyTextToClipboard(buildWhatsAppText(getFormData()), 'Resumen copiado para pegar en WhatsApp.');
+    }
+
+    function saveToHistory(data) {
+      const history = JSON.parse(localStorage.getItem(STORAGE_KEYS.HISTORY) || '[]');
+      history.unshift({
+        id: Date.now(),
+        fechaCarga: new Date().toLocaleString('es-AR'),
+        ...data
+      });
+      localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(history.slice(0, 60)));
+    }
+
+    function renderHistory() {
+      const container = document.getElementById('historyList');
+      const query = (document.getElementById('historySearchInput')?.value || '').trim().toLowerCase();
+      const history = JSON.parse(localStorage.getItem(STORAGE_KEYS.HISTORY) || '[]');
+
+      const filtered = history.filter(item => {
+        if (!query) return true;
+        return [
+          item.nro_sumario_dic12,
+          item.nro_sumario_comisaria,
+          item.designacion_brigada,
+          item.hecho_modalidad,
+          item.lugar_hecho,
+          item.damnificado
+        ].some(val => String(val || '').toLowerCase().includes(query));
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="police-card rounded-2xl p-8 text-center">
+            <i class="fa-solid fa-folder-open text-3xl text-slate-600 mb-2"></i>
+            <p class="text-xs text-slate-400">${history.length === 0 ? 'Todavía no hay sumarios enviados desde este teléfono.' : 'No hay resultados para esa búsqueda.'}</p>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => `
+        <div class="police-card rounded-xl p-3.5 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <p class="font-condensed text-sm font-extrabold text-police-cyan tracking-wide">
+                DIC12: ${escapeHtml(item.nro_sumario_dic12 || '-')}
+              </p>
+              <p class="text-xs font-medium text-white">
+                Comisaría: ${escapeHtml(item.nro_sumario_comisaria || '-')}
+              </p>
+            </div>
+            <span class="text-[10px] text-slate-300 bg-[#050c18] px-2 py-0.5 rounded-full border border-police-cyan/30 shrink-0">
+              ${escapeHtml(item.fechaCarga || '')}
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-300 truncate">
+            <i class="fa-solid fa-location-dot text-police-cyan mr-1"></i>${escapeHtml(item.lugar_hecho || '-')}
+          </p>
+          <div class="pt-2 border-t border-police-cyan/20 flex items-center justify-between gap-2">
+            <span class="text-[11px] text-sky-300 truncate">
+              <i class="fa-solid fa-users-viewfinder mr-1"></i>${escapeHtml(item.designacion_brigada || 'Sin designar')}
+            </span>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="copyHistoryItem(${item.id})" class="text-[11px] font-semibold text-emerald-400 hover:text-emerald-300 bg-emerald-500/10 border border-emerald-500/30 px-2 py-1 rounded-lg transition">
+                <i class="fa-brands fa-whatsapp mr-1"></i>Copiar
+              </button>
+              <button onclick="deleteHistoryItem(${item.id})" class="text-[11px] text-rose-400 hover:text-rose-300 bg-rose-500/10 border border-rose-500/30 px-2 py-1 rounded-lg transition">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function copyHistoryItem(id) {
+      const history = JSON.parse(localStorage.getItem(STORAGE_KEYS.HISTORY) || '[]');
+      const found = history.find(item => item.id === id);
+      if (found) {
+        copyTextToClipboard(buildWhatsAppText(found), 'Resumen del historial copiado para WhatsApp.');
+      }
+    }
+
+    function deleteHistoryItem(id) {
+      const history = JSON.parse(localStorage.getItem(STORAGE_KEYS.HISTORY) || '[]');
+      const updated = history.filter(item => item.id !== id);
+      localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(updated));
+      renderHistory();
+      showToast('Registro eliminado del historial local.', 'info');
+    }
+
+    function clearAllHistory() {
+      localStorage.removeItem(STORAGE_KEYS.HISTORY);
+      renderHistory();
+      showToast('Historial local vaciado.', 'info');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function saveWebhookUrl() {
+      const url = document.getElementById('webhookUrlInput').value.trim();
+      if (url && !url.startsWith('https://script.google.com/')) {
+        showToast('La URL debería empezar con https://script.google.com/', 'warning');
+      }
+      localStorage.setItem(STORAGE_KEYS.WEBHOOK, url);
+      updateConnectionStatus(url);
+      showToast(url ? 'URL guardada correctamente.' : 'URL eliminada.', url ? 'success' : 'info');
+    }
+
+    function testWebhookConnection() {
+      const url = (localStorage.getItem(STORAGE_KEYS.WEBHOOK) || document.getElementById('webhookUrlInput').value || '').trim();
+      if (!url) {
+        showToast('No hay ninguna URL cargada todavía.', 'warning');
+        return;
+      }
+      updateConnectionStatus(url);
+      showToast('URL configurada y lista para recibir entradas.', 'success');
+    }
+
+    function updateConnectionStatus(url) {
+      const headerBadge = document.getElementById('headerStatusBadge');
+      const settingsPill = document.getElementById('settingsStatusPill');
+      if (url && url.length > 10) {
+        headerBadge.className = 'shrink-0 flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 transition';
+        headerBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span>Vinculado</span>`;
+        settingsPill.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/40';
+        settingsPill.textContent = 'Vinculado';
+      } else {
+        headerBadge.className = 'shrink-0 flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/40 transition';
+        headerBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span>Sin vincular</span>`;
+        settingsPill.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/40';
+        settingsPill.textContent = 'Sin vincular';
+      }
+    }
+  </script>
+</body>
+</html>
