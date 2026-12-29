@@ -498,6 +498,21 @@
       </div>
 
       <div class="police-card rounded-2xl p-4 space-y-3">
+        <h2 class="font-condensed text-base font-bold text-white uppercase tracking-wider flex items-center gap-2">
+          <i class="fa-solid fa-key text-police-cyan"></i>
+          API Key de Gemini (Extracción con IA)
+        </h2>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Se guarda solo en este equipo para que no quede expuesta en GitHub.
+        </p>
+        <input id="geminiApiKeyInput" type="password" class="input-field text-xs" placeholder="Pegá tu API key de Google AI Studio..." />
+        <button type="button" onclick="saveGeminiApiKey()" class="w-full bg-police-cyan hover:bg-sky-400 text-[#050a12] font-bold text-sm py-2.5 px-4 rounded-xl transition flex items-center justify-center gap-2 font-condensed uppercase tracking-wider">
+          <i class="fa-solid fa-floppy-disk"></i>
+          Guardar API Key
+        </button>
+      </div>
+
+      <div class="police-card rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <h2 class="font-condensed text-base font-bold text-white uppercase tracking-wider flex items-center gap-2">
             <i class="fa-solid fa-link text-police-cyan"></i>
@@ -626,7 +641,8 @@
     const STORAGE_KEYS = {
       WEBHOOK: 'dic12_webhook_url',
       HISTORY: 'dic12_sumarios_history',
-      SHIELD: 'dic12_escudo_base64'
+      SHIELD: 'dic12_escudo_base64',
+      GEMINI_KEY: 'dic12_gemini_api_key'
     };
 
     let selectedPdfBase64 = null;
@@ -635,10 +651,21 @@
       const savedUrl = localStorage.getItem(STORAGE_KEYS.WEBHOOK) || DEFAULT_WEBHOOK_URL;
       document.getElementById('webhookUrlInput').value = savedUrl;
       updateConnectionStatus(savedUrl);
+
+      const savedApiKey = localStorage.getItem(STORAGE_KEYS.GEMINI_KEY) || '';
+      const apiKeyEl = document.getElementById('geminiApiKeyInput');
+      if (apiKeyEl) apiKeyEl.value = savedApiKey;
+
       applySavedShield();
       renderHistory();
       document.getElementById('pdfInput').addEventListener('change', handlePdfSelection);
     });
+
+    function saveGeminiApiKey() {
+      const key = document.getElementById('geminiApiKeyInput').value.trim();
+      localStorage.setItem(STORAGE_KEYS.GEMINI_KEY, key);
+      showToast(key ? 'API Key guardada en este equipo.' : 'API Key eliminada.', key ? 'success' : 'info');
+    }
 
     function applySavedShield() {
       const savedShield = localStorage.getItem(STORAGE_KEYS.SHIELD);
@@ -794,6 +821,17 @@
 
       const btn = document.getElementById('btnProcess');
       const indicator = document.getElementById('processingIndicator');
+
+      const apiKey = (localStorage.getItem(STORAGE_KEYS.GEMINI_KEY) || '').trim();
+      if (!apiKey) {
+        showToast('Cargá tu API Key de Gemini en la pestaña Ajustes.', 'warning');
+        btn.disabled = false;
+        btn.classList.remove('opacity-60');
+        indicator.classList.add('hidden');
+        switchTab('settings');
+        return;
+      }
+
       btn.disabled = true;
       btn.classList.add('opacity-60');
       indicator.classList.remove('hidden');
@@ -844,7 +882,6 @@ REGLAS ESTRICTAS:
         }
       };
 
-      const apiKey = "";
       const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
 
       try {
