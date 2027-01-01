@@ -151,12 +151,11 @@
     }
 
     .escudo-img {
-      width: auto;
-      height: 100%;
-      max-width: 56px;
-      max-height: 60px;
+      width: 56px;
+      height: 56px;
       object-fit: contain;
       display: block;
+      flex-shrink: 0;
     }
   </style>
 </head>
@@ -169,7 +168,6 @@
         <!-- Escudo oficial original -->
         <div class="h-14 w-14 shrink-0 flex items-center justify-center">
           <img
-            id="officialShieldImg"
             src="Escudo.png"
             alt="Escudo Policía de la Ciudad de Buenos Aires"
             class="escudo-img"
@@ -192,11 +190,11 @@
         </div>
       </div>
 
-      <!-- Indicador de estado Webhook -->
-      <button onclick="switchTab('settings')" id="headerStatusBadge" class="shrink-0 flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 transition">
+      <!-- Indicador de estado fijo -->
+      <div class="shrink-0 flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40">
         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
         <span>Vinculado</span>
-      </button>
+      </div>
     </div>
   </header>
 
@@ -462,67 +460,17 @@
     <!-- ======================== PESTAÑA 3: AJUSTES / ACERCA DE ======================== -->
     <section id="tab-settings" class="hidden space-y-4">
 
-      <div class="police-card rounded-2xl p-4 space-y-3">
-        <h2 class="font-condensed text-base font-bold text-white uppercase tracking-wider flex items-center gap-2">
-          <i class="fa-solid fa-shield text-police-cyan"></i>
-          Escudo Oficial (Sin modificar)
-        </h2>
-        <p class="text-xs text-slate-300 leading-relaxed">
-          La app carga <code class="text-police-cyan bg-[#050c18] px-1.5 py-0.5 rounded border border-police-cyan/25">Escudo.png</code> desde la misma carpeta, o podés seleccionar la imagen original desde tu celular para guardarla intacta en este equipo.
-        </p>
-
-        <div class="flex items-center gap-3 pt-1">
-          <div class="w-16 h-16 shrink-0 rounded-xl bg-[#050c18] border border-police-cyan/30 flex items-center justify-center p-1">
-            <img
-              id="settingsShieldPreview"
-              src="Escudo.png"
-              alt="Vista previa Escudo Oficial"
-              class="escudo-img"
-            />
-          </div>
-          <div class="flex-1 flex flex-col gap-2">
-            <label for="shieldFileInput" class="w-full cursor-pointer flex items-center justify-center gap-2 bg-[#0a1c33] hover:bg-[#10294a] text-white border border-police-cyan/45 font-condensed font-bold text-xs uppercase tracking-wider py-2.5 px-3 rounded-xl transition">
-              <i class="fa-solid fa-image text-police-cyan"></i>
-              <span>Seleccionar imagen del escudo</span>
-              <input id="shieldFileInput" type="file" accept="image/*" class="hidden" onchange="handleShieldUpload(event)" />
-            </label>
-            <button type="button" onclick="resetShieldImage()" class="text-[11px] font-semibold text-slate-400 hover:text-rose-400 transition text-left px-1">
-              <i class="fa-solid fa-rotate-left mr-1"></i>Restaurar a <code>Escudo.png</code>
-            </button>
+      <div class="police-card rounded-2xl p-4 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="icon-box"><i class="fa-solid fa-plug-circle-check"></i></div>
+          <div>
+            <h2 class="font-condensed text-base font-bold text-white uppercase tracking-wider leading-tight">Estado del Sistema</h2>
+            <p class="text-xs text-slate-300">Conexión activa con la planilla <strong class="text-police-cyan">Sumarios</strong></p>
           </div>
         </div>
-      </div>
-
-      <div class="police-card rounded-2xl p-4 space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <h2 class="font-condensed text-base font-bold text-white uppercase tracking-wider flex items-center gap-2">
-            <i class="fa-solid fa-link text-police-cyan"></i>
-            Webhook Google Apps Script
-          </h2>
-          <span id="settingsStatusPill" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/40">
-            Vinculado
-          </span>
-        </div>
-
-        <p class="text-xs text-slate-300 leading-relaxed">
-          Ya viene precargada la <strong>URL de la Aplicación Web</strong> de la cuenta <code class="text-police-cyan bg-[#050c18] px-1.5 py-0.5 rounded border border-police-cyan/25">investigacionescomunales12</code>. Si alguna vez cambia, podés actualizarla acá.
-        </p>
-
-        <div>
-          <label for="webhookUrlInput" class="block font-condensed text-xs font-bold text-police-cyan uppercase tracking-wider mb-1">URL del Webhook</label>
-          <input id="webhookUrlInput" type="url" class="input-field text-xs" placeholder="https://script.google.com/macros/s/AKfycb.../exec" />
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <button onclick="saveWebhookUrl()" class="w-full bg-police-cyan hover:bg-sky-400 text-[#050a12] font-bold text-sm py-2.5 px-4 rounded-xl transition flex items-center justify-center gap-2 font-condensed uppercase tracking-wider">
-            <i class="fa-solid fa-floppy-disk"></i>
-            Guardar URL
-          </button>
-          <button onclick="testWebhookConnection()" class="w-full bg-[#0a1c33] hover:bg-[#10294a] text-white border border-police-cyan/40 font-semibold text-sm py-2.5 px-4 rounded-xl transition flex items-center justify-center gap-2 font-condensed uppercase tracking-wider">
-            <i class="fa-solid fa-plug-circle-check text-police-cyan"></i>
-            Verificar
-          </button>
-        </div>
+        <span class="shrink-0 text-[10px] font-semibold px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/40">
+          Vinculado
+        </span>
       </div>
 
       <div class="police-card rounded-2xl p-4 space-y-2.5">
@@ -596,8 +544,7 @@
   </nav>
 
   <script>
-    const DEFAULT_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwNDJDs6zizVwN1QENlxqx4A-TPgVedOYIG16dX45yX-lbGjLaj0DF_0I5V6xYILD45/exec';
-    const DEFAULT_SHIELD_FILE = 'Escudo.png';
+    const WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyxZxYxkeyI_vB1CEuYJXOttUttJxV5Ax8EiCNlsXokKbx6dJX1VTZcmtJBwe9rxOVC/exec';
 
     const FIELD_IDS = [
       'nro_sumario_comisaria',
@@ -620,19 +567,12 @@
     ];
 
     const STORAGE_KEYS = {
-      WEBHOOK: 'dic12_webhook_url',
-      HISTORY: 'dic12_sumarios_history',
-      SHIELD: 'dic12_escudo_base64'
+      HISTORY: 'dic12_sumarios_history'
     };
 
     let selectedPdfBase64 = null;
 
     window.addEventListener('DOMContentLoaded', () => {
-      const savedUrl = localStorage.getItem(STORAGE_KEYS.WEBHOOK) || DEFAULT_WEBHOOK_URL;
-      document.getElementById('webhookUrlInput').value = savedUrl;
-      updateConnectionStatus(savedUrl);
-
-      applySavedShield();
       renderHistory();
       document.getElementById('pdfInput').addEventListener('change', handlePdfSelection);
 
@@ -664,45 +604,6 @@
         });
       }
     });
-
-    function applySavedShield() {
-      const savedShield = localStorage.getItem(STORAGE_KEYS.SHIELD);
-      const src = savedShield || DEFAULT_SHIELD_FILE;
-      const headerImg = document.getElementById('officialShieldImg');
-      const previewImg = document.getElementById('settingsShieldPreview');
-      if (headerImg) headerImg.src = src;
-      if (previewImg) previewImg.src = src;
-    }
-
-    function handleShieldUpload(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      if (!file.type.startsWith('image/')) {
-        showToast('Por favor seleccioná un archivo de imagen válido.', 'warning');
-        return;
-      }
-      const reader = new FileReader();
-      reader.onload = () => {
-        const base64 = reader.result;
-        try {
-          localStorage.setItem(STORAGE_KEYS.SHIELD, base64);
-          applySavedShield();
-          showToast('Escudo original guardado y aplicado sin modificar.', 'success');
-        } catch (err) {
-          showToast('La imagen es muy pesada para guardar en el navegador.', 'error');
-        }
-      };
-      reader.onerror = () => showToast('Error al leer la imagen del escudo.', 'error');
-      reader.readAsDataURL(file);
-    }
-
-    function resetShieldImage() {
-      localStorage.removeItem(STORAGE_KEYS.SHIELD);
-      const fileInput = document.getElementById('shieldFileInput');
-      if (fileInput) fileInput.value = '';
-      applySavedShield();
-      showToast('Escudo restaurado a Escudo.png.', 'info');
-    }
 
     function switchTab(tab) {
       ['load', 'history', 'settings'].forEach(t => {
@@ -793,13 +694,6 @@
         return;
       }
 
-      const webhookUrl = (localStorage.getItem(STORAGE_KEYS.WEBHOOK) || DEFAULT_WEBHOOK_URL).trim();
-      if (!webhookUrl) {
-        showToast('Primero vinculá la URL de Apps Script en Ajustes.', 'warning');
-        switchTab('settings');
-        return;
-      }
-
       const btn = document.getElementById('btnProcess');
       const indicator = document.getElementById('processingIndicator');
 
@@ -808,15 +702,18 @@
       indicator.classList.remove('hidden');
 
       const prompt = `Actuás como asistente de análisis de sumarios policiales para la División Investigaciones Comunales 12 (Policía de la Ciudad de Buenos Aires).
-Analizá el sumario escaneado o texto adjunto y extraé los datos exactos en formato JSON estructurado.
+Analizá el sumario escaneado o texto adjunto (tanto la carátula como el cuerpo, acta de procedimiento y declaración) y extraé los datos exactos en formato JSON estructurado.
 
 REGLAS ESTRICTAS:
 1. En "nro_sumario_comisaria": ELIMINÁ siempre el número entre paréntesis que va después del número de sumario (es el interno de comisaría). Ejemplo: "846050/2026.- (3547)" debe devolverse como "846050/2026".
-2. Si un dato no figura en el texto (ej. teléfono del damnificado), devolvé "No informado".
-3. Si no hay elementos sustraídos, devolvé "Ninguno".
-4. En "camaras", detallá tanto lo que diga el acta inicial como cualquier nota o correo de División Análisis de Imágenes (DAI) si aparece.
-5. En "nro_sumario_dic12" y "designacion_brigada", devolvé cadena vacía "" ya que los completa el investigador.
-6. Redactá "breve_resena" de forma clara, concisa y profesional en español rioplatense.`;
+2. En "fecha_horario": NO confundas la fecha del hecho con la fecha de ingreso, carátula o confección del sumario. Buscá frases como "el día...", "fecha del hecho", "ocurrido el", "siendo las ... horas del día...". Si la carátula no la trae explícita, buscala en el relato inicial o en el acta. Devolvé en formato DD/MM/AAAA – HH:MM hs (si falta la hora, dejá solo DD/MM/AAAA).
+3. En "lugar_hecho": NO uses la dirección de la comisaría, juzgado o fiscalía ni el domicilio particular del damnificado si no se aclara que el hecho ocurrió ahí. Buscá explícitamente "lugar del hecho", "en la arteria...", "sito en...", "en la intersección de...", "en la vía pública frente a...". Incluí calle, altura o cruce y barrio/CABA si figuran.
+4. En "medio_armas": Revisá tanto la carátula/calificación (ej. "Robo con arma", "tenencia/portación") como el cuerpo, relato y secuestros. Detallá tipo (arma de fuego, arma blanca, réplica, objeto contundente, intimidación, etc.), calibre/marca si consta, o si fue "no especificada" / "de fuego no habida". NO devuelvas vacío ni "Ninguno" si se menciona intimidación o exhibición de arma aunque no haya secuestro. Si realmente no intervino ningún arma ni medio específico, devolvé "No consta".
+5. Si un dato no figura en el texto (ej. teléfono del damnificado), devolvé "No informado".
+6. Si no hay elementos sustraídos, devolvé "Ninguno".
+7. En "camaras", detallá tanto lo que diga el acta inicial como cualquier nota o correo de División Análisis de Imágenes (DAI) si aparece.
+8. En "nro_sumario_dic12" y "designacion_brigada", devolvé cadena vacía "" ya que los completa el investigador.
+9. Redactá "breve_resena" de forma clara, concisa y profesional en español rioplatense.`;
 
       const parts = [{ text: prompt }];
       if (rawText) parts.push({ text: `\n\nTexto del sumario:\n${rawText}` });
@@ -854,7 +751,7 @@ REGLAS ESTRICTAS:
       };
 
       try {
-        const response = await fetchWithBackoff(webhookUrl, {
+        const response = await fetchWithBackoff(WEBHOOK_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
@@ -904,17 +801,13 @@ REGLAS ESTRICTAS:
         if (id === 'nro_sumario_comisaria') val = cleanSumarioNumber(val);
         data[id] = val;
       });
+      // Aliases exactos para las columnas de Código.gs (Col L y Col N)
+      data.fecha_horario_hecho = data.fecha_horario;
+      data.medio_empleado_armas = data.medio_armas;
       return data;
     }
 
     async function sendToGoogleSheets() {
-      const webhookUrl = (localStorage.getItem(STORAGE_KEYS.WEBHOOK) || DEFAULT_WEBHOOK_URL).trim();
-      if (!webhookUrl) {
-        showToast('Primero vinculá la URL de Apps Script en Ajustes.', 'warning');
-        switchTab('settings');
-        return;
-      }
-
       const data = getFormData();
       if (!data.nro_sumario_dic12) {
         showToast('El campo "Nro. de Sumario DIC12" es obligatorio.', 'warning');
@@ -928,7 +821,7 @@ REGLAS ESTRICTAS:
       btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Enviando entrada...</span>`;
 
       try {
-        await fetch(webhookUrl, {
+        await fetch(WEBHOOK_URL, {
           method: 'POST',
           mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -1090,48 +983,9 @@ REGLAS ESTRICTAS:
         .replace(/"/g, '&quot;');
     }
 
-    function saveWebhookUrl() {
-      const url = document.getElementById('webhookUrlInput').value.trim();
-      if (url && !url.startsWith('https://script.google.com/')) {
-        showToast('La URL debería empezar con https://script.google.com/', 'warning');
-      }
-      localStorage.setItem(STORAGE_KEYS.WEBHOOK, url);
-      updateConnectionStatus(url);
-      showToast(url ? 'URL guardada correctamente.' : 'URL eliminada.', url ? 'success' : 'info');
-    }
-
-    function testWebhookConnection() {
-      const DEFAULT_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwr5nKrLnJe4LmxaiLLdfyxaHl1puE2AEl8-pYdBQiKd4lkQkiFfSco2PrRKZdCJY_i/exec';
-      if (!url) {
-        showToast('No hay ninguna URL cargada todavía.', 'warning');
-        return;
-      }
-      updateConnectionStatus(url);
-      showToast('URL configurada y lista para recibir entradas.', 'success');
-    }
-
-    function updateConnectionStatus(url) {
-      const headerBadge = document.getElementById('headerStatusBadge');
-      const settingsPill = document.getElementById('settingsStatusPill');
-      if (url && url.length > 10) {
-        headerBadge.className = 'shrink-0 flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 transition';
-        headerBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span>Vinculado</span>`;
-        settingsPill.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/40';
-        settingsPill.textContent = 'Vinculado';
-      } else {
-        headerBadge.className = 'shrink-0 flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/40 transition';
-        headerBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span>Sin vincular</span>`;
-        settingsPill.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/40';
-        settingsPill.textContent = 'Sin vincular';
-      }
-    }
-
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js');
     }
   </script>
 </body>
 </html>
-```
-
-
